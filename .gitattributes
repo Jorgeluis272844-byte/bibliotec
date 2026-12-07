@@ -1,0 +1,5 @@
+# Normaliza finales de línea entre Mac y Windows
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary
