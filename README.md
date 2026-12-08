@@ -7,8 +7,8 @@ Proyecto del tercer parcial de **Desarrollo de Aplicaciones Web** — Ing. Infor
 
 ## Integrantes
 
-- Jorge Luis Almendariz
-- Alfonso
+- Jorge Luis Armendáriz García
+- Alfonso Gutierrez
 - Brenda Alvarado Herrera
 
 ## Estructura
