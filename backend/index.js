@@ -1,15 +1,21 @@
 require('dotenv').config({ quiet: true });
 const express = require('express');
 const { connectDatabase } = require('./config/database');
+const logger = require('./middlewares/logger');
+const { notFound, errorHandler } = require('./middlewares/errorHandler');
 
 const app = express();
 const port = process.env.PORT || 3000;
 
 app.use(express.json());
+app.use(logger);
 
 app.get('/', (req, res) => {
     res.json({ message: 'API de BiblioTec funcionando', docs: '/api/v1' });
 });
+
+app.use(notFound);
+app.use(errorHandler); // Siempre al final
 
 connectDatabase()
     .then(() => {
