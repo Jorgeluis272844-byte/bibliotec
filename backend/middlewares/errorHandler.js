@@ -3,12 +3,36 @@ function notFound(req, res) {
     res.status(404).json({ message: `Ruta ${req.method} ${req.originalUrl} no encontrada` });
 }
 
-// Manejador central: todos los errores que lleguen con next(error) terminan aquí
+// Traduce los errores conocidos a su código HTTP correcto
 function errorHandler(err, req, res, next) {
-    const status = err.status || 500;
+    let status = err.status || 500;
     let message = err.message || 'Error interno en el servidor';
 
-    // Los errores 500 se registran en consola pero no se exponen al cliente
+    // JSON mal formado en el body
+    if (err.type === 'entity.parse.failed') {
+        status = 400;
+        message = 'El cuerpo de la petición no es un JSON válido';
+    }
+
+    // Id con formato inválido que llegó hasta Mongoose
+    if (err.name === 'CastError') {
+        status = 400;
+        message = `Valor inválido para el campo ${err.path}`;
+    }
+
+    // Validaciones del esquema de Mongoose
+    if (err.name === 'ValidationError') {
+        status = 400;
+        message = Object.values(err.errors).map((e) => e.message).join(', ');
+    }
+
+    // Índice único duplicado (por ejemplo correo o ISBN repetido)
+    if (err.code === 11000) {
+        status = 409;
+        const campo = Object.keys(err.keyValue || {})[0] || 'campo';
+        message = `Ya existe un registro con ese ${campo}`;
+    }
+
     if (status === 500) {
         console.error(err);
         message = 'Error interno en el servidor';
