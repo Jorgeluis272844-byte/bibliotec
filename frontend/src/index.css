@@ -398,3 +398,59 @@ textarea:focus {
   text-align: center;
   margin: 0;
 }
+
+/* ===== Inicio ===== */
+.hero {
+  background: linear-gradient(135deg, var(--color-primary), #2e6da4);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 2.5rem 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.hero h1 {
+  font-size: 2rem;
+}
+
+.hero p {
+  max-width: 600px;
+}
+
+.hero__actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 1.25rem;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: var(--color-text);
+  transition: transform 0.15s;
+}
+
+.stat:hover {
+  transform: translateY(-2px);
+}
+
+.stat__value {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--color-primary);
+}
+
+.stat--danger .stat__value {
+  color: var(--color-danger);
+}
+
+.stat__label {
+  color: var(--color-muted);
+}
