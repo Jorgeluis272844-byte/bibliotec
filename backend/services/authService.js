@@ -31,6 +31,12 @@ class AuthService {
 
         return { token: this.signToken(user), user };
     }
+
+    async me(userId) {
+        const user = await User.findById(userId);
+        if (!user) throw httpError(401, 'El usuario de la sesión ya no existe');
+        return user;
+    }
 }
 
 module.exports = AuthService;

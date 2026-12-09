@@ -11,4 +11,9 @@ async function login(req, res) {
     res.json(await service.login(req.body));
 }
 
-module.exports = { register, login };
+// Devuelve el usuario del token; el frontend lo usa para restaurar la sesión al recargar
+async function me(req, res) {
+    res.json(await service.me(req.user.id));
+}
+
+module.exports = { register, login, me };
