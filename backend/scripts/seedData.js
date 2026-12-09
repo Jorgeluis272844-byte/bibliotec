@@ -32,4 +32,11 @@ const books = [
     { title: 'Veinte poemas de amor y una canción desesperada', author: 'Pablo Neruda', isbn: '978-607-006-002-3', publishedYear: 1924, category: 'Poesía', totalCopies: 2 },
 ];
 
-module.exports = { categories, books };
+const users = [
+    { name: 'Administrador BiblioTec', email: 'admin@bibliotec.com', password: 'Admin123', role: 'admin' },
+    { name: 'Laura Méndez', email: 'laura@bibliotec.com', password: 'Lector123', role: 'lector' },
+    { name: 'Carlos Ramírez', email: 'carlos@bibliotec.com', password: 'Lector123', role: 'lector' },
+    { name: 'Sofía Torres', email: 'sofia@bibliotec.com', password: 'Lector123', role: 'lector' },
+];
+
+module.exports = { categories, books, users };
