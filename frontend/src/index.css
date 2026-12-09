@@ -387,3 +387,14 @@ textarea:focus {
 .not-found .btn {
   margin-top: 1.25rem;
 }
+
+/* ===== Inicio de sesión y registro ===== */
+.auth {
+  max-width: 420px;
+  margin: 1rem auto;
+}
+
+.auth__switch {
+  text-align: center;
+  margin: 0;
+}
