@@ -63,6 +63,24 @@ class LoansService {
             throw error;
         }
     }
+
+    // RN-09 y RN-11: registra la devolución y regresa el ejemplar al inventario
+    async returnLoan(id) {
+        const loan = await Loan.findOneAndUpdate(
+            { _id: id, status: 'activo' },
+            { status: 'devuelto', returnDate: new Date() },
+            { new: true }
+        );
+
+        if (!loan) {
+            const exists = await Loan.exists({ _id: id });
+            if (!exists) throw httpError(404, 'Préstamo no encontrado');
+            throw httpError(409, 'Este préstamo ya fue devuelto');
+        }
+
+        await Book.updateOne({ _id: loan.book }, { $inc: { availableCopies: 1 } });
+        return this.findOne(id);
+    }
 }
 
 module.exports = LoansService;

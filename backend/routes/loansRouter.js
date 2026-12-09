@@ -13,5 +13,6 @@ router.use(requireAuth);
 router.get('/', validate(listLoansSchema, 'query'), controller.getAll);
 router.get('/:id', validate(idParamSchema, 'params'), controller.getById);
 router.post('/', validate(createLoanSchema), controller.create);
+router.patch('/:id/return', validate(idParamSchema, 'params'), controller.returnLoan);
 
 module.exports = router;

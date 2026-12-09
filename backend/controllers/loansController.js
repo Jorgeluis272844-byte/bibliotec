@@ -16,4 +16,8 @@ async function create(req, res) {
     res.status(201).json(loan);
 }
 
-module.exports = { getAll, getById, create };
+async function returnLoan(req, res) {
+    res.json(await service.returnLoan(req.params.id));
+}
+
+module.exports = { getAll, getById, create, returnLoan };
