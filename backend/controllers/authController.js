@@ -7,4 +7,8 @@ async function register(req, res) {
     res.status(201).json(session);
 }
 
-module.exports = { register };
+async function login(req, res) {
+    res.json(await service.login(req.body));
+}
+
+module.exports = { register, login };

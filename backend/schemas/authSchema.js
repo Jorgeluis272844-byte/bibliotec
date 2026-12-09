@@ -10,4 +10,9 @@ const registerSchema = Joi.object({
     password: password.required(),
 });
 
-module.exports = { registerSchema, name, email, password };
+const loginSchema = Joi.object({
+    email: email.required(),
+    password: Joi.string().required(),
+});
+
+module.exports = { registerSchema, loginSchema, name, email, password };

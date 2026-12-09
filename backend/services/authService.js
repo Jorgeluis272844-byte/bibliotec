@@ -20,6 +20,17 @@ class AuthService {
         const user = await User.create({ name, email, password, role: 'lector' });
         return { token: this.signToken(user), user };
     }
+
+    async login({ email, password }) {
+        const user = await User.findOne({ email: email.toLowerCase() }).select('+password');
+
+        // Mismo mensaje si falla el correo o la contraseña, para no dar pistas
+        if (!user || !(await user.comparePassword(password))) {
+            throw httpError(401, 'Correo o contraseña incorrectos');
+        }
+
+        return { token: this.signToken(user), user };
+    }
 }
 
 module.exports = AuthService;
