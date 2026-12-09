@@ -1,5 +1,5 @@
 const Joi = require('joi');
-const { objectId } = require('./commonSchema');
+const { objectId, paginationFields } = require('./commonSchema');
 
 const currentYear = new Date().getFullYear();
 
@@ -33,4 +33,12 @@ const updateBookSchema = Joi.object({
     totalCopies,
 }).min(1);
 
-module.exports = { createBookSchema, updateBookSchema };
+// Filtros del listado: búsqueda, categoría, disponibilidad y paginación
+const listBooksSchema = Joi.object({
+    search: Joi.string().trim().max(100).allow(''),
+    category: objectId.allow(''),
+    available: Joi.string().valid('true', 'false', ''),
+    ...paginationFields,
+});
+
+module.exports = { createBookSchema, updateBookSchema, listBooksSchema };

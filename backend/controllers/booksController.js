@@ -3,7 +3,8 @@ const BooksService = require('../services/booksService');
 const service = new BooksService();
 
 async function getAll(req, res) {
-    res.json(await service.find());
+    const query = req.validated?.query || req.query;
+    res.json(await service.find(query));
 }
 
 async function getById(req, res) {

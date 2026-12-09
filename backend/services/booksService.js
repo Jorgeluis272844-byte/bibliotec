@@ -1,10 +1,32 @@
 const Book = require('../models/Book');
 const Category = require('../models/Category');
 const httpError = require('../utils/httpError');
+const { getPagination, buildPage, escapeRegex } = require('../utils/pagination');
 
 class BooksService {
-    async find() {
-        return Book.find().populate('category', 'name').sort({ title: 1 });
+    // Listado con búsqueda por título/autor, filtro por categoría y disponibilidad, y paginación
+    async find(query = {}) {
+        const filter = {};
+
+        if (query.search) {
+            const regex = new RegExp(escapeRegex(query.search), 'i');
+            filter.$or = [{ title: regex }, { author: regex }];
+        }
+        if (query.category) filter.category = query.category;
+        if (query.available === 'true') filter.availableCopies = { $gt: 0 };
+        if (query.available === 'false') filter.availableCopies = 0;
+
+        const pagination = getPagination(query);
+        const [books, total] = await Promise.all([
+            Book.find(filter)
+                .populate('category', 'name')
+                .sort({ title: 1 })
+                .skip(pagination.skip)
+                .limit(pagination.limit),
+            Book.countDocuments(filter),
+        ]);
+
+        return buildPage(books, total, pagination);
     }
 
     async findOne(id) {
