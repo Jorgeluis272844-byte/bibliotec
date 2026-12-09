@@ -19,4 +19,14 @@ function requireAuth(req, res, next) {
     }
 }
 
-module.exports = { requireAuth };
+// Solo deja pasar a usuarios con alguno de los roles indicados
+function requireRole(...roles) {
+    return (req, res, next) => {
+        if (!req.user || !roles.includes(req.user.role)) {
+            return next(httpError(403, 'No tienes permisos para realizar esta acción'));
+        }
+        next();
+    };
+}
+
+module.exports = { requireAuth, requireRole };
