@@ -4,6 +4,7 @@ import ProtectedRoute from './components/ProtectedRoute';
 import HomePage from './pages/HomePage';
 import BooksPage from './pages/BooksPage';
 import BookDetailPage from './pages/BookDetailPage';
+import BookFormPage from './pages/BookFormPage';
 import CategoriesPage from './pages/CategoriesPage';
 import UsersPage from './pages/UsersPage';
 import UserFormPage from './pages/UserFormPage';
@@ -24,6 +25,8 @@ export default function App() {
 
         {/* Rutas que requieren sesión */}
         <Route element={<ProtectedRoute />}>
+          <Route path="/libros/nuevo" element={<BookFormPage />} />
+          <Route path="/libros/:id/editar" element={<BookFormPage />} />
           <Route path="/categorias" element={<CategoriesPage />} />
         </Route>
 
