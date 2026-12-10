@@ -1,13 +1,10 @@
-import { Link, Outlet } from 'react-router-dom';
+import { Outlet } from 'react-router-dom';
+import Navbar from './Navbar';
 
 export default function Layout() {
   return (
     <div className="app">
-      <nav className="navbar">
-        <div className="container navbar__inner">
-          <Link to="/" className="navbar__brand">BiblioTec</Link>
-        </div>
-      </nav>
+      <Navbar />
       <main className="container main">
         <Outlet />
       </main>

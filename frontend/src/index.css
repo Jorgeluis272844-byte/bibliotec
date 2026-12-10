@@ -454,3 +454,85 @@ textarea:focus {
 .stat__label {
   color: var(--color-muted);
 }
+
+/* ===== Navbar ===== */
+.navbar {
+  background: var(--color-primary);
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 60px;
+}
+
+.navbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.25rem;
+}
+
+.navbar__toggle {
+  display: none;
+  margin-left: auto;
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  color: #fff;
+  font-size: 1.25rem;
+  border-radius: 6px;
+  padding: 0.1rem 0.6rem;
+  cursor: pointer;
+}
+
+.navbar__menu {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex: 1;
+}
+
+.navbar__menu a {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+}
+
+.navbar__menu a.active,
+.navbar__menu a:hover {
+  color: #fff;
+  border-bottom-color: var(--color-accent);
+}
+
+.navbar__session {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.navbar__session a.btn {
+  border-bottom: none;
+  color: var(--color-text);
+}
+
+.navbar__user {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+  font-weight: 600;
+}
+
+.navbar__user small {
+  font-weight: 400;
+  color: var(--color-accent);
+}
