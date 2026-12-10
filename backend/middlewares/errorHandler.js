@@ -1,3 +1,6 @@
+// Nombres de campos en español para los mensajes de duplicados
+const CAMPOS = { email: 'correo', isbn: 'ISBN', name: 'nombre' };
+
 // Ruta no encontrada: siempre respondemos JSON, nunca HTML
 function notFound(req, res) {
     res.status(404).json({ message: `Ruta ${req.method} ${req.originalUrl} no encontrada` });
@@ -29,8 +32,8 @@ function errorHandler(err, req, res, next) {
     // Índice único duplicado (por ejemplo correo o ISBN repetido)
     if (err.code === 11000) {
         status = 409;
-        const campo = Object.keys(err.keyValue || {})[0] || 'campo';
-        message = `Ya existe un registro con ese ${campo}`;
+        const campo = Object.keys(err.keyValue || {})[0];
+        message = `Ya existe un registro con ese ${CAMPOS[campo] || campo || 'valor'}`;
     }
 
     if (status === 500) {
