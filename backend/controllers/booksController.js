@@ -11,6 +11,10 @@ async function getById(req, res) {
     res.json(await service.findOne(req.params.id));
 }
 
+async function getLoans(req, res) {
+    res.json(await service.findLoans(req.params.id));
+}
+
 async function create(req, res) {
     const book = await service.create(req.body);
     res.status(201).json(book);
@@ -25,4 +29,4 @@ async function remove(req, res) {
     res.json({ message: 'Libro eliminado', book });
 }
 
-module.exports = { getAll, getById, create, update, remove };
+module.exports = { getAll, getById, getLoans, create, update, remove };

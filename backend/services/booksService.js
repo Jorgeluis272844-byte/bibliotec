@@ -36,6 +36,12 @@ class BooksService {
         return book;
     }
 
+    // RF-10: historial de préstamos de un libro, del más reciente al más antiguo
+    async findLoans(id) {
+        await this.findOne(id);
+        return Loan.find({ book: id }).populate('user', 'name email').sort({ loanDate: -1 });
+    }
+
     // No se permiten referencias a categorías que no existen
     async ensureCategory(categoryId) {
         const exists = await Category.exists({ _id: categoryId });
