@@ -7,6 +7,7 @@ import BookDetailPage from './pages/BookDetailPage';
 import BookFormPage from './pages/BookFormPage';
 import CategoriesPage from './pages/CategoriesPage';
 import LoansPage from './pages/LoansPage';
+import LoanFormPage from './pages/LoanFormPage';
 import UsersPage from './pages/UsersPage';
 import UserFormPage from './pages/UserFormPage';
 import LoginPage from './pages/LoginPage';
@@ -30,6 +31,8 @@ export default function App() {
           <Route path="/libros/:id/editar" element={<BookFormPage />} />
           <Route path="/categorias" element={<CategoriesPage />} />
           <Route path="/prestamos" element={<LoansPage />} />
+          <Route path="/prestamos/nuevo" element={<LoanFormPage />} />
+          <Route path="/prestamos/:id/editar" element={<LoanFormPage />} />
         </Route>
 
         {/* Solo administradores */}
