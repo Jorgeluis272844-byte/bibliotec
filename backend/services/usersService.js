@@ -1,4 +1,5 @@
 const User = require('../models/User');
+const Loan = require('../models/Loan');
 const httpError = require('../utils/httpError');
 
 class UsersService {
@@ -35,12 +36,19 @@ class UsersService {
         return user;
     }
 
+    // RN-07: no se puede eliminar un usuario con préstamos activos
     async delete(id, currentUserId) {
         if (String(id) === String(currentUserId)) {
             throw httpError(409, 'No puedes eliminar tu propia cuenta mientras tienes la sesión iniciada');
         }
 
         const user = await this.findOne(id);
+        const activos = await Loan.countDocuments({ user: id, status: 'activo' });
+        if (activos > 0) {
+            throw httpError(409, `No se puede eliminar a ${user.name} porque tiene ${activos} préstamo(s) activos`);
+        }
+
+        await Loan.deleteMany({ user: id });
         await user.deleteOne();
         return user;
     }

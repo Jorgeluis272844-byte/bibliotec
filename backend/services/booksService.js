@@ -1,5 +1,6 @@
 const Book = require('../models/Book');
 const Category = require('../models/Category');
+const Loan = require('../models/Loan');
 const httpError = require('../utils/httpError');
 const { getPagination, buildPage, escapeRegex } = require('../utils/pagination');
 
@@ -55,9 +56,19 @@ class BooksService {
         return this.findOne(id);
     }
 
+    // RN-06: no se puede eliminar un libro con préstamos activos
     async delete(id) {
-        const book = await Book.findByIdAndDelete(id);
+        const book = await Book.findById(id);
         if (!book) throw httpError(404, 'Libro no encontrado');
+
+        const activos = await Loan.countDocuments({ book: id, status: 'activo' });
+        if (activos > 0) {
+            throw httpError(409, `No se puede eliminar "${book.title}" porque tiene ${activos} préstamo(s) activos`);
+        }
+
+        // Los préstamos ya devueltos solo eran historial de este libro
+        await Loan.deleteMany({ book: id });
+        await book.deleteOne();
         return book;
     }
 }
