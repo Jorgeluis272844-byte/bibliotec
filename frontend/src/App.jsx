@@ -1,5 +1,6 @@
 import { Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout';
+import ProtectedRoute from './components/ProtectedRoute';
 import HomePage from './pages/HomePage';
 import BooksPage from './pages/BooksPage';
 import CategoriesPage from './pages/CategoriesPage';
@@ -16,7 +17,11 @@ export default function App() {
         <Route path="/libros" element={<BooksPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/registro" element={<RegisterPage />} />
-        <Route path="/categorias" element={<CategoriesPage />} />
+
+        {/* Rutas que requieren sesión */}
+        <Route element={<ProtectedRoute />}>
+          <Route path="/categorias" element={<CategoriesPage />} />
+        </Route>
 
         <Route path="*" element={<NotFoundPage />} />
       </Route>
