@@ -3,15 +3,25 @@ import useAsync from '../hooks/useAsync';
 import useAuth from '../hooks/useAuth';
 import { getBooks } from '../services/booksService';
 import { getCategories } from '../services/categoriesService';
+import { getLoans } from '../services/loansService';
 
-// Resumen con datos reales de la API: totales de libros y categorías
-async function loadStats() {
+// Resumen con datos reales de la API: totales de libros, categorías y préstamos
+async function loadStats(withLoans) {
   const [books, available, categories] = await Promise.all([
     getBooks({ limit: 1 }),
     getBooks({ limit: 1, available: 'true' }),
     getCategories(),
   ]);
   const stats = { books: books.total, available: available.total, categories: categories.length };
+
+  if (withLoans) {
+    const [active, overdue] = await Promise.all([
+      getLoans({ status: 'activo', limit: 1 }),
+      getLoans({ status: 'vencido', limit: 1 }),
+    ]);
+    stats.active = active.total;
+    stats.overdue = overdue.total;
+  }
   return stats;
 }
 
@@ -26,7 +36,7 @@ function StatCard({ label, value, to, tone }) {
 
 export default function HomePage() {
   const { user } = useAuth();
-  const stats = useAsync(loadStats, []);
+  const stats = useAsync(() => loadStats(Boolean(user)), [user]);
 
   return (
     <section>
@@ -56,6 +66,17 @@ export default function HomePage() {
           to="/libros?disponible=true"
         />
         <StatCard label="Categorías" value={stats.loading ? '…' : stats.data?.categories} to={user ? '/categorias' : '/libros'} />
+        {user && (
+          <>
+            <StatCard label="Préstamos activos" value={stats.loading ? '…' : stats.data?.active} to="/prestamos?estado=activo" />
+            <StatCard
+              label="Préstamos vencidos"
+              value={stats.loading ? '…' : stats.data?.overdue}
+              to="/prestamos?estado=vencido"
+              tone="danger"
+            />
+          </>
+        )}
       </div>
     </section>
   );
