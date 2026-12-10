@@ -7,8 +7,10 @@ const { createUserSchema, updateUserSchema } = require('../schemas/userSchema');
 
 const router = express.Router();
 
-// RF-06: la gestión de usuarios es solo para administradores
-router.get('/', requireAuth, requireRole('admin'), controller.getAll);
+// GET / se deja a cualquier usuario con sesión para poder elegir usuario al registrar un préstamo
+router.get('/', requireAuth, controller.getAll);
+
+// RF-06: el resto de la gestión de usuarios es solo para administradores
 router.get('/:id', requireAuth, requireRole('admin'), validate(idParamSchema, 'params'), controller.getById);
 router.post('/', requireAuth, requireRole('admin'), validate(createUserSchema), controller.create);
 router.patch('/:id', requireAuth, requireRole('admin'), validate(idParamSchema, 'params'), validate(updateUserSchema), controller.update);
