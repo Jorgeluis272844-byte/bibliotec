@@ -45,6 +45,10 @@ export async function request(path, { method = 'GET', body, params } = {}) {
   const data = await response.json().catch(() => null);
 
   if (!response.ok) {
+    // Si el token expiró avisamos al AuthContext para cerrar la sesión
+    if (response.status === 401 && token) {
+      window.dispatchEvent(new Event('auth:expired'));
+    }
     throw new ApiError(response.status, data?.message || `Error ${response.status}`);
   }
 

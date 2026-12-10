@@ -24,6 +24,12 @@ export function AuthProvider({ children }) {
       .finally(() => setChecking(false));
   }, [logout]);
 
+  // Si la API responde 401 con un token guardado, la sesión expiró
+  useEffect(() => {
+    window.addEventListener('auth:expired', logout);
+    return () => window.removeEventListener('auth:expired', logout);
+  }, [logout]);
+
   const login = useCallback(async (email, password) => {
     const loggedUser = await authService.login(email, password);
     setUser(loggedUser);
