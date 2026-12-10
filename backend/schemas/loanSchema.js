@@ -10,7 +10,7 @@ const createLoanSchema = Joi.object({
 });
 
 const listLoansSchema = Joi.object({
-    status: Joi.string().valid('activo', 'devuelto', ''),
+    status: Joi.string().valid('activo', 'devuelto', 'vencido', ''),
     user: objectId.allow(''),
     book: objectId.allow(''),
     ...paginationFields,

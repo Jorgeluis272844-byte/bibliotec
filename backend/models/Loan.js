@@ -10,7 +10,13 @@ const loanSchema = new mongoose.Schema(
         returnDate: { type: Date, default: null },
         status: { type: String, enum: ['activo', 'devuelto'], default: 'activo' },
     },
-    { timestamps: true }
+    { timestamps: true, toJSON: { virtuals: true }, toObject: { virtuals: true } }
 );
+
+// RN-10: un préstamo activo cuya fecha límite ya pasó se considera "vencido".
+// No se guarda en la base: se calcula cada vez para que siempre esté al día.
+loanSchema.virtual('isOverdue').get(function isOverdue() {
+    return this.status === 'activo' && this.dueDate < new Date();
+});
 
 module.exports = mongoose.model('Loan', loanSchema);

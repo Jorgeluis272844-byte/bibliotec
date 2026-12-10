@@ -10,11 +10,14 @@ const populateLoan = [
 ];
 
 class LoansService {
-    // Filtros: estado, usuario y libro
+    // Filtros: estado (activo, vencido o devuelto), usuario y libro
     async find(query = {}) {
         const filter = {};
+        const now = new Date();
 
-        if (query.status) filter.status = query.status;
+        if (query.status === 'activo') Object.assign(filter, { status: 'activo', dueDate: { $gte: now } });
+        if (query.status === 'vencido') Object.assign(filter, { status: 'activo', dueDate: { $lt: now } });
+        if (query.status === 'devuelto') filter.status = 'devuelto';
         if (query.user) filter.user = query.user;
         if (query.book) filter.book = query.book;
 
