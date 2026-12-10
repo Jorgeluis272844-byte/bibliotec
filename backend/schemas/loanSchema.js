@@ -9,6 +9,13 @@ const createLoanSchema = Joi.object({
     }),
 });
 
+// Solo se puede editar la fecha límite; libro y usuario no cambian
+const updateLoanSchema = Joi.object({
+    dueDate: Joi.date().iso().greater('now').required().messages({
+        'date.greater': 'La fecha límite debe ser posterior a hoy',
+    }),
+});
+
 const listLoansSchema = Joi.object({
     status: Joi.string().valid('activo', 'devuelto', 'vencido', ''),
     user: objectId.allow(''),
@@ -16,4 +23,4 @@ const listLoansSchema = Joi.object({
     ...paginationFields,
 });
 
-module.exports = { createLoanSchema, listLoansSchema };
+module.exports = { createLoanSchema, updateLoanSchema, listLoansSchema };

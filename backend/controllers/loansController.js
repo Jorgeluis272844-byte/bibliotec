@@ -16,8 +16,17 @@ async function create(req, res) {
     res.status(201).json(loan);
 }
 
+async function update(req, res) {
+    res.json(await service.update(req.params.id, req.body));
+}
+
 async function returnLoan(req, res) {
     res.json(await service.returnLoan(req.params.id));
 }
 
-module.exports = { getAll, getById, create, returnLoan };
+async function remove(req, res) {
+    const loan = await service.delete(req.params.id);
+    res.json({ message: 'Préstamo eliminado', loan });
+}
+
+module.exports = { getAll, getById, create, update, returnLoan, remove };

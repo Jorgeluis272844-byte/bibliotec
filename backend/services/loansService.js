@@ -67,6 +67,19 @@ class LoansService {
         }
     }
 
+    // Solo se puede cambiar la fecha límite de un préstamo activo
+    async update(id, { dueDate }) {
+        const loan = await Loan.findById(id);
+        if (!loan) throw httpError(404, 'Préstamo no encontrado');
+        if (loan.status === 'devuelto') {
+            throw httpError(409, 'No se puede modificar un préstamo que ya fue devuelto');
+        }
+
+        loan.dueDate = dueDate;
+        await loan.save();
+        return this.findOne(id);
+    }
+
     // RN-09 y RN-11: registra la devolución y regresa el ejemplar al inventario
     async returnLoan(id) {
         const loan = await Loan.findOneAndUpdate(
@@ -83,6 +96,19 @@ class LoansService {
 
         await Book.updateOne({ _id: loan.book }, { $inc: { availableCopies: 1 } });
         return this.findOne(id);
+    }
+
+    // Si se borra un préstamo que seguía activo, el ejemplar vuelve a estar disponible
+    async delete(id) {
+        const loan = await Loan.findById(id);
+        if (!loan) throw httpError(404, 'Préstamo no encontrado');
+
+        if (loan.status === 'activo') {
+            await Book.updateOne({ _id: loan.book }, { $inc: { availableCopies: 1 } });
+        }
+
+        await loan.deleteOne();
+        return loan;
     }
 }
 
