@@ -55,10 +55,22 @@ class BooksService {
     }
 
     async update(id, changes) {
+        const book = await Book.findById(id);
+        if (!book) throw httpError(404, 'Libro no encontrado');
+
         if (changes.category) await this.ensureCategory(changes.category);
 
-        const book = await Book.findByIdAndUpdate(id, changes, { new: true, runValidators: true });
-        if (!book) throw httpError(404, 'Libro no encontrado');
+        // Si cambia el total, los disponibles se ajustan con la misma diferencia
+        if (changes.totalCopies !== undefined) {
+            const prestados = book.totalCopies - book.availableCopies;
+            if (changes.totalCopies < prestados) {
+                throw httpError(409, `No puedes dejar menos de ${prestados} ejemplares: están prestados`);
+            }
+            book.availableCopies = changes.totalCopies - prestados;
+        }
+
+        Object.assign(book, changes);
+        await book.save();
         return this.findOne(id);
     }
 
