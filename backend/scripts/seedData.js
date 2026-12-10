@@ -39,4 +39,16 @@ const users = [
     { name: 'Sofía Torres', email: 'sofia@bibliotec.com', password: 'Lector123', role: 'lector' },
 ];
 
-module.exports = { categories, books, users };
+// daysFromNow negativo = fecha en el pasado (sirve para tener préstamos vencidos)
+const loans = [
+    { book: 'Pedro Páramo', user: 'laura@bibliotec.com', loanDays: -5, dueDays: 9, returned: false },
+    { book: 'Clean Code', user: 'carlos@bibliotec.com', loanDays: -3, dueDays: 11, returned: false },
+    { book: 'Clean Code', user: 'sofia@bibliotec.com', loanDays: -2, dueDays: 12, returned: false },
+    { book: 'Cosmos', user: 'sofia@bibliotec.com', loanDays: -20, dueDays: -6, returned: false },
+    { book: 'El origen de las especies', user: 'carlos@bibliotec.com', loanDays: -18, dueDays: -4, returned: false },
+    { book: 'Cien años de soledad', user: 'laura@bibliotec.com', loanDays: -30, dueDays: -16, returned: true },
+    { book: 'Álgebra', user: 'carlos@bibliotec.com', loanDays: -25, dueDays: -11, returned: true },
+    { book: 'Pedro Páramo', user: 'sofia@bibliotec.com', loanDays: -40, dueDays: -26, returned: true },
+];
+
+module.exports = { categories, books, users, loans };
