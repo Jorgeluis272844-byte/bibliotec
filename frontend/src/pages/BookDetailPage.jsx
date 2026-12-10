@@ -2,12 +2,14 @@ import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import Loader from '../components/Loader';
 import ErrorMessage from '../components/ErrorMessage';
+import EmptyState from '../components/EmptyState';
 import StatusBadge from '../components/StatusBadge';
 import ConfirmDialog from '../components/ConfirmDialog';
 import Alert from '../components/Alert';
+import LoanTable from '../components/LoanTable';
 import useAsync from '../hooks/useAsync';
 import useAuth from '../hooks/useAuth';
-import { deleteBook, getBook } from '../services/booksService';
+import { deleteBook, getBook, getBookLoans } from '../services/booksService';
 import NotFoundPage from './NotFoundPage';
 
 export default function BookDetailPage() {
@@ -16,6 +18,9 @@ export default function BookDetailPage() {
   const navigate = useNavigate();
 
   const book = useAsync(() => getBook(id), [id]);
+  // El historial solo se pide con sesión iniciada (la API lo protege)
+  const loans = useAsync(() => (user ? getBookLoans(id) : Promise.resolve([])), [id, user]);
+
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState('');
@@ -68,6 +73,9 @@ export default function BookDetailPage() {
 
         {user && (
           <div className="detail__actions">
+            {b.isAvailable && (
+              <Link to={`/prestamos/nuevo?libro=${b.id}`} className="btn btn--primary">Prestar</Link>
+            )}
             <Link to={`/libros/${b.id}/editar`} className="btn btn--secondary">Editar</Link>
             <button type="button" className="btn btn--danger" onClick={() => setConfirmOpen(true)}>
               Eliminar
@@ -76,10 +84,23 @@ export default function BookDetailPage() {
         )}
       </article>
 
+      <h2 className="section-title">Historial de préstamos</h2>
+      {!user && (
+        <EmptyState title="Inicia sesión para ver el historial">
+          <Link to="/login" className="btn btn--primary">Iniciar sesión</Link>
+        </EmptyState>
+      )}
+      {user && loans.loading && <Loader text="Cargando historial..." />}
+      {user && loans.error && <ErrorMessage error={loans.error} onRetry={loans.reload} />}
+      {user && !loans.loading && !loans.error && loans.data?.length === 0 && (
+        <EmptyState message="Este libro todavía no se ha prestado." />
+      )}
+      {user && !loans.loading && loans.data?.length > 0 && <LoanTable loans={loans.data} showBook={false} />}
+
       <ConfirmDialog
         open={confirmOpen}
         title="Eliminar libro"
-        message={`Se eliminará "${b.title}". Esta acción no se puede deshacer.`}
+        message={`Se eliminará "${b.title}" y su historial de préstamos. Esta acción no se puede deshacer.`}
         loading={deleting}
         onConfirm={handleDelete}
         onCancel={() => setConfirmOpen(false)}
