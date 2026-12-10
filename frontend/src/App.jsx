@@ -4,6 +4,8 @@ import ProtectedRoute from './components/ProtectedRoute';
 import HomePage from './pages/HomePage';
 import BooksPage from './pages/BooksPage';
 import CategoriesPage from './pages/CategoriesPage';
+import UsersPage from './pages/UsersPage';
+import UserFormPage from './pages/UserFormPage';
 import LoginPage from './pages/LoginPage';
 import RegisterPage from './pages/RegisterPage';
 import NotFoundPage from './pages/NotFoundPage';
@@ -21,6 +23,13 @@ export default function App() {
         {/* Rutas que requieren sesión */}
         <Route element={<ProtectedRoute />}>
           <Route path="/categorias" element={<CategoriesPage />} />
+        </Route>
+
+        {/* Solo administradores */}
+        <Route element={<ProtectedRoute adminOnly />}>
+          <Route path="/usuarios" element={<UsersPage />} />
+          <Route path="/usuarios/nuevo" element={<UserFormPage />} />
+          <Route path="/usuarios/:id/editar" element={<UserFormPage />} />
         </Route>
 
         <Route path="*" element={<NotFoundPage />} />
